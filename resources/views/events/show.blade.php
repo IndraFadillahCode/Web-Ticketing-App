@@ -20,14 +20,19 @@
       : 'https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp'
   }}" alt="{{ $event->judul }}" class="w-full h-96 object-cover" />
           </figure>
-          <div class="card-body">
-            <div class="flex justify-between items-start gap-4">
-              <div>
-                <h1 class="text-3xl font-extrabold">{{ $event->judul }}</h1>
-                <p class="text-sm text-gray-500 mt-1">
-                  {{ \Carbon\Carbon::parse($event->tanggal_waktu)->locale('id')->translatedFormat('d F Y, H:i') }} • 📍
-                  {{ $event->lokasi }}
-                </p>
+          <div class="flex items-start mb-4">
+    <div class="bg-primary/10 p-3 rounded-lg mr-4 text-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+    </div>
+    <div>
+        <h3 class="font-semibold text-lg text-gray-900">Lokasi</h3>
+        <p class="text-gray-600">{{ $event->lokasi->nama_lokasi ?? 'Informasi lokasi tidak tersedia' }}</p>
+    </div>
+</div>
+                
 
                 <div class="mt-3 flex gap-2 items-center">
                   <span class="badge badge-primary">{{ $event->kategori?->nama ?? 'Tanpa Kategori' }}</span>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Event;
 use App\Models\Kategori;
+use App\Models\Lokasi;
 use Illuminate\Http\Request;
 
 class EventController extends Controller
@@ -14,8 +15,8 @@ class EventController extends Controller
      */
     public function index()
     {
-	$events = \App\Models\Event::all();
-	return view('admin.event.index', compact('events'));
+        $events = Event::with(['kategori', 'lokasi'])->get();
+        return view('admin.event.index', compact('events'));
     }
 
     /**
@@ -24,7 +25,8 @@ class EventController extends Controller
     public function create()
     {
         $categories = Kategori::all();
-        return view('admin.event.create', compact('categories'));
+        $locations = Lokasi::all();
+        return view('admin.event.create', compact('categories', 'locations'));
     }
 
     /**
@@ -36,19 +38,19 @@ class EventController extends Controller
             'judul' => 'required|string|max:255',
             'deskripsi' => 'required|string',
             'tanggal_waktu' => 'required|date',
-            'lokasi' => 'required|string|max:255',
+            'lokasi_id' => 'required|exists:lokasis,id',
             'kategori_id' => 'required|exists:kategoris,id',
             'gambar' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         // Handle file upload
         if ($request->hasFile('gambar')) {
-            $imageName = time().'.'.$request->gambar->extension();
+            $imageName = time() . '.' . $request->gambar->extension();
             $request->gambar->move(public_path('images/events'), $imageName);
             $validatedData['gambar'] = $imageName;
         }
 
-        $validatedData['user_id'] = auth()->user()->id ?? null;
+        $validatedData['user_id'] = auth()->id();
 
         Event::create($validatedData);
 
@@ -59,13 +61,14 @@ class EventController extends Controller
      * Display the specified resource.
      */
     public function show(string $id)
-    {
-        $event = Event::findOrFail($id);
-        $categories = Kategori::all();
-        $tickets = $event->tikets;
+{
+    $event = Event::findOrFail($id);
+    $categories = Kategori::all();
+    $tickets = $event->tikets;
+    $locations = \App\Models\Lokasi::all(); // Tambahkan ini
 
-        return view('admin.event.show', compact('event', 'categories', 'tickets'));
-    }
+    return view('admin.event.show', compact('event', 'categories', 'tickets', 'locations'));
+}
 
     /**
      * Show the form for editing the specified resource.
@@ -74,7 +77,8 @@ class EventController extends Controller
     {
         $event = Event::findOrFail($id);
         $categories = Kategori::all();
-        return view('admin.event.edit', compact('event', 'categories'));
+        $locations = Lokasi::all();
+        return view('admin.event.edit', compact('event', 'categories', 'locations'));
     }
 
     /**
@@ -89,14 +93,14 @@ class EventController extends Controller
                 'judul' => 'required|string|max:255',
                 'deskripsi' => 'required|string',
                 'tanggal_waktu' => 'required|date',
-                'lokasi' => 'required|string|max:255',
+                'lokasi_id' => 'required|exists:lokasis,id',
                 'kategori_id' => 'required|exists:kategoris,id',
                 'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             ]);
 
             // Handle file upload
             if ($request->hasFile('gambar')) {
-                $imageName = time().'.'.$request->gambar->extension();
+                $imageName = time() . '.' . $request->gambar->extension();
                 $request->gambar->move(public_path('images/events'), $imageName);
                 $validatedData['gambar'] = $imageName;
             }

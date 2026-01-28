@@ -13,7 +13,9 @@ class HomeController extends Controller
     {
         $categories = Kategori::all();
 
-        $eventsQuery = Event::withMin('tikets', 'harga')
+        // UBAH BARIS INI: Tambahkan 'lokasi' ke dalam with()
+        $eventsQuery = Event::with(['lokasi']) 
+            ->withMin('tikets', 'harga')
             ->orderBy('tanggal_waktu', 'asc');
 
         if ($request->has('kategori') && $request->kategori) {

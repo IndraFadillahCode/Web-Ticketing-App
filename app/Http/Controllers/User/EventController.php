@@ -10,7 +10,8 @@ class EventController extends Controller
 {
     public function show(Event $event)
     {
-        $event->load(['tikets', 'kategori', 'user']);
+        // UBAH BARIS INI: Tambahkan 'lokasi' ke dalam array load()
+        $event->load(['tikets', 'kategori', 'user', 'lokasi']);
 
         return view('events.show', compact('event'));
     }

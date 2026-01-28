@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\HistoriesController;
 use App\Http\Controllers\User\HomeController;
 use App\Http\Controllers\User\EventController as UserEventController;
 use App\Http\Controllers\User\OrderController;
+use App\Http\Controllers\Admin\LokasiController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -43,6 +44,9 @@ Route::middleware('auth')->group(function () {
          // Histories
         Route::get('/histories', [HistoriesController::class, 'index'])->name('histories.index');
         Route::get('/histories/{id}', [HistoriesController::class, 'show'])->name('histories.show');
+
+        //Lokasi
+        Route::resource('lokasi', LokasiController::class);
     });
 });
 
